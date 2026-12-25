@@ -161,5 +161,33 @@ function startLiveChat() {
     showToast("চ্যাট সিস্টেম সচল আছে! এখানে Firebase কনফিগ যুক্ত করলেই সরাসরি র‍্যান্ডম ম্যাচিং শুরু হবে।");
 }
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getDatabase } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDcM_RDj2c1ov285s66tZz-fFK8twjIW2k",
+  authDomain: "fpi-stranger-chat.firebaseapp.com",
+  projectId: "fpi-stranger-chat",
+  storageBucket: "fpi-stranger-chat.firebasestorage.app",
+  messagingSenderId: "453300994580",
+  appId: "1:453300994580:web:67003c42d99e71913d5d01",
+  measurementId: "G-VWV6ZHY8M0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+
+window.firebaseApp = app;
+window.firebaseAuth = auth;
+window.firebaseDatabase = database;
+
+signInAnonymously(auth)
+  .then(() => console.log("Firebase Connected"))
+  .catch(error => console.error(error));
+</script>
+
 </body>
 </html>
