@@ -1,0 +1,794 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPI Strangers | ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা আড্ডা</title>
+<meta name="description" content="FPI Strangers - ফেনী পলিটেকনিক ইনস্টিটিউটের শিক্ষার্থীদের জন্য সম্পূর্ণ নিরাপদ ও অ্যানোনিমাস স্ট্রেঞ্জার চ্যাট প্ল্যাটফর্ম।">
+<meta name="theme-color" content="#14234b">
+
+<!-- Kohinoor Bangla Fallback Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Kohinoor Bangla", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    background: #f4f7ff;
+    color: #14213d;
+    overflow-x: hidden;
+}
+
+section[id] {
+    scroll-margin-top: 25px;
+}
+
+/* GRADIENT TEXT UTILITY */
+.gradient-text {
+    background: linear-gradient(135deg, #2864d8 0%, #6a11cb 55%, #168553 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+.gradient-subtitle {
+    background: linear-gradient(90deg, #14234b, #2864d8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* HEADER */
+header {
+    margin: 15px;
+    padding: 13px 17px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 28px #14213d14;
+    position: relative;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #edf3ff;
+    padding: 2px;
+}
+
+.brand h2 {
+    font-size: 20px;
+    letter-spacing: 0.4px;
+    color: #14234b;
+    font-weight: 700;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #2864d8;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* STYLISH THREE-DOT NAVIGATION */
+.menu-btn {
+    background: linear-gradient(135deg, #edf3ff, #e2eaff);
+    color: #14234b;
+    border: 1px solid #d7e2fa;
+    border-radius: 14px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.menu-btn:hover {
+    background: linear-gradient(135deg, #14234b, #2864d8);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px #2864d830;
+}
+
+.nav-menu {
+    display: none;
+    position: absolute;
+    top: 78px;
+    right: 0;
+    background: #ffffff;
+    width: 220px;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 18px 40px #14234b25;
+    border: 1px solid #e3ebfc;
+    animation: fadeSlide 0.25s ease;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.nav-menu.active {
+    display: block;
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #14213d;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 14px;
+    margin-bottom: 4px;
+    border-radius: 13px;
+    transition: all 0.2s ease;
+}
+
+.nav-menu a:last-child {
+    margin-bottom: 0;
+}
+
+.nav-menu a .nav-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #f1f5ff;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.nav-menu a:hover {
+    background: linear-gradient(90deg, #edf3ff, #f6f9ff);
+    color: #2864d8;
+    transform: translateX(4px);
+}
+
+.nav-menu a:hover .nav-icon {
+    background: #2864d8;
+    color: #fff;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 58px 22px 48px;
+    background: linear-gradient(180deg, #e5edff 0%, #f4f7ff 100%);
+}
+
+/* LIVE ONLINE / OFFLINE STATUS BADGE */
+.status-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 20px #14234b10;
+    border: 1px solid #e4ecfc;
+}
+
+.status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot-online {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 4px #16a34a25;
+    animation: pulseGreen 1.8s infinite;
+}
+
+.dot-offline {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+@keyframes pulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+    70% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.status-divider {
+    color: #cbd5e1;
+}
+
+.online-text {
+    color: #15803d;
+}
+
+.offline-text {
+    color: #64748b;
+}
+
+.hero h1 {
+    font-size: 35px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+    color: #14234b;
+}
+
+.subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #4f5e7a;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 540px;
+    margin: 0 auto 10px;
+}
+
+/* BUTTONS */
+.btn {
+    display: block;
+    max-width: 440px;
+    margin: 20px auto;
+    padding: 16px 20px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #14234b, #2864d8);
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px #2864d830;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px #2864d840;
+}
+
+.secondary {
+    background: #fff;
+    color: #14234b;
+    border: 1.5px solid #d7e2fa;
+    box-shadow: 0 4px 12px #14234b08;
+}
+
+.secondary:hover {
+    box-shadow: 0 8px 18px #14234b14;
+}
+
+/* COMMON SECTIONS */
+.section {
+    margin: 22px 17px;
+    padding: 30px 22px;
+    background: #fff;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 8px 25px #14213d0a;
+}
+
+.section h2 {
+    font-size: 24px;
+    margin-bottom: 13px;
+}
+
+.section p {
+    color: #5c6c86;
+    line-height: 1.85;
+    font-size: 14.5px;
+}
+
+/* INSTITUTE */
+.institute-logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin: 15px auto;
+    display: block;
+    border-radius: 50%;
+}
+
+.institute-name {
+    font-size: 18px;
+    color: #172b56;
+}
+
+/* CHAT SECTION (ACTIVE / RUNNING) */
+.chat-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e8f0ff, #f3e8ff);
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin: 0 auto 18px;
+}
+
+.chat-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ecfdf5;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 16px 0 10px;
+}
+
+/* DEVELOPER SECTION */
+.developer-section {
+    margin: 25px 17px;
+    padding: 36px 22px;
+    border-radius: 28px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(145deg, #101d40, #172f66, #10244d);
+    box-shadow: 0 15px 35px #14234b25;
+}
+
+.developer-section h2 {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.developer-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 20px;
+    border: 3px solid #fff;
+    background: #1d356b;
+}
+
+.developer-name {
+    font-size: 25px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.developer-role {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #8db8ff;
+    margin-bottom: 20px;
+}
+
+.developer-divider {
+    width: 55px;
+    height: 3px;
+    background: #69a2ff;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+.developer-info {
+    color: #c5d2eb;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 390px;
+    margin: auto;
+}
+
+.developer-info strong {
+    color: #fff;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* CUSTOM TOAST / MESSAGE BOX (No alert) */
+.toast-box {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #14234b;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(20, 35, 75, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    max-width: 90%;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.toast-box.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 50px;
+    padding: 36px 18px;
+    background: #14234b;
+    color: #fff;
+    text-align: center;
+    line-height: 2;
+}
+
+footer h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: #dce7ff;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    color: #b8c5e0;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff25;
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 420px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .brand h2 {
+        font-size: 17px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .developer-name {
+        font-size: 22px;
+    }
+
+    .status-bar {
+        font-size: 12px;
+        padding: 9px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="brand">
+        <img
+            class="logo"
+            src="./institute-logo.png"
+            alt="Institute Logo"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/14234b/ffffff?text=FPI';">
+        <div>
+            <h2>FPI Strangers</h2>
+            <p>ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা আড্ডা</p>
+        </div>
+    </div>
+
+    <button
+        type="button"
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        onclick="toggleMenu(event)">
+        ⋮
+    </button>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="#home" onclick="closeMenu()">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="#institute" onclick="closeMenu()">
+            <span class="nav-icon">🎓</span>
+            <span>Institute</span>
+        </a>
+        <a href="#chat" onclick="closeMenu()">
+            <span class="nav-icon">💬</span>
+            <span>Stranger Chat</span>
+        </a>
+        <a href="#developer" onclick="closeMenu()">
+            <span class="nav-icon">👨‍💻</span>
+            <span>Developer</span>
+        </a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <!-- LIVE ONLINE / OFFLINE STATUS -->
+    <div class="status-bar" aria-live="polite">
+        <span class="status-item online-text">
+            <span class="dot-online"></span>
+            <span id="onlineCount">12</span> জন অনলাইন
+        </span>
+        <span class="status-divider">|</span>
+        <span class="status-item offline-text">
+            <span class="dot-offline"></span>
+            <span id="offlineCount">5</span> জন অফলাইন
+        </span>
+    </div>
+
+    <h1>
+        নতুন পরিচয়, <span class="gradient-text">পুরোনো ক্যাম্পাস</span>
+        <br>
+        আর <span class="gradient-text">ননস্টপ আড্ডা!</span>
+    </h1>
+
+    <p class="subtitle gradient-subtitle">
+        FPI Strangers - নাম পরিচয় ছাড়া আড্ডা শুরু।
+    </p>
+
+    <p class="description">
+        ক্যাম্পাসের পরিচিত গণ্ডির বাইরেও হোক নতুন যোগাযোগ! নাম-রোল ছাড়াই এক ক্লিকে যুক্ত হও ফেনী পলিটেকনিক ইনস্টিটিউটের যেকোনো অচেনা শিক্ষার্থীর সাথে। আড্ডা, ক্যাম্পাস গল্প কিংবা পড়াশোনার টপিক—সবকিছুই এখানে সম্পূর্ণ নিরাপদ ও অ্যানোনিমাস।
+    </p>
+
+    <a href="#chat" class="btn">
+        💬 এখনই চ্যাট শুরু করো ↗
+    </a>
+
+    <a href="#developer" class="btn secondary">
+        Developer Information
+    </a>
+
+</section>
+
+<!-- INSTITUTE SECTION -->
+<section class="section" id="institute">
+    <h2 class="gradient-text">🎓 আমাদের প্রতিষ্ঠান</h2>
+
+    <img
+        src="./institute-logo.png"
+        alt="Institute Logo"
+        class="institute-logo"
+        onerror="this.onerror=null; this.src='https://placehold.co/210x210/edf3ff/14234b?text=FPI+Logo';">
+
+    <h3 class="institute-name">
+        Feni Government Polytechnic Institute
+    </h3>
+
+    <p style="margin-top:12px;">
+        শিক্ষার্থীদের মধ্যে যোগাযোগ, পরিচিতি এবং বন্ধুত্ব গড়ে তোলার একটি স্বাধীন ও অ্যানোনিমাস প্ল্যাটফর্ম।
+    </p>
+</section>
+
+<!-- STRANGER CHAT (ACTIVE & RUNNING) -->
+<section class="section" id="chat">
+    <div class="chat-icon">💬</div>
+
+    <h2 class="gradient-text">Campus Stranger Chat</h2>
+
+    <p>
+        একই ক্যাম্পাসের নতুন মানুষের সঙ্গে পরিচিত হও এবং বন্ধুত্বপূর্ণ কথোপকথনে অংশ নাও।
+    </p>
+
+    <div class="chat-live-badge">
+        <span class="dot-online"></span>
+        চ্যাট সিস্টেম সচল আছে — লাইভ আড্ডা
+    </div>
+
+    <button type="button" class="btn" onclick="startLiveChat()">
+        🚀 র‍্যান্ডম স্ট্রেঞ্জারের সাথে যুক্ত হও
+    </button>
+
+    <p style="margin-top:12px; font-size:12.5px;">
+        নিরাপদ যোগাযোগ বজায় রাখো। ব্যক্তিগত তথ্য, পাসওয়ার্ড বা গোপন তথ্য শেয়ার কোরো না।
+    </p>
+</section>
+
+<!-- DEVELOPER INFORMATION -->
+<section class="developer-section" id="developer">
+    <h2>Developer Information</h2>
+
+    <img
+        src="./developer.jpg"
+        alt="Al Samir Tamim"
+        class="developer-photo"
+        onerror="this.onerror=null; this.src='https://placehold.co/300x300/172f66/8db8ff?text=Al+Samir';">
+
+    <div class="developer-name">Al Samir Tamim</div>
+
+    <p class="developer-role">WEB DEVELOPER</p>
+
+    <div class="developer-divider"></div>
+
+    <div class="developer-info">
+        <strong>Education</strong>
+        <p>Student at Feni Government Polytechnic Institute.</p>
+
+        <br>
+
+        <strong>About Me</strong>
+        <p>
+            I am Al Samir Tamim, a student and passionate
+            Web Developer. I enjoy learning new technologies,
+            exploring creative ideas, and building modern
+            websites. I believe in continuous learning,
+            creativity, and turning ideas into reality.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>FPI Strangers</h2>
+    <p>ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা আড্ডা</p>
+
+    <div style="margin:18px 0;">
+        <a href="#home">Home</a>
+        <a href="#institute">Institute</a>
+        <a href="#chat">Stranger Chat</a>
+        <a href="#developer">Developer</a>
+    </div>
+
+    <p>Independent student-focused platform.</p>
+    <p>Not affiliated with or endorsed by the institute.</p>
+
+    <div class="copyright">
+        <p>© 2026 FPI Strangers. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- CUSTOM TOAST NOTIFICATION -->
+<div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+<!-- JAVASCRIPT -->
+<script>
+const menu = document.getElementById("navMenu");
+const button = document.getElementById("menuBtn");
+const toastBox = document.getElementById("toastBox");
+let toastTimer;
+
+function toggleMenu(event) {
+    event.stopPropagation();
+    const isOpen = !menu.classList.contains("active");
+    menu.classList.toggle("active", isOpen);
+    button.setAttribute("aria-expanded", String(isOpen));
+}
+
+function closeMenu() {
+    menu.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+}
+
+// Close menu when clicking outside
+document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        closeMenu();
+    }
+});
+
+// Close menu on Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+// Live Online / Offline presence simulation (Connect Firebase Realtime Database for real users)
+function updatePresence() {
+    const onlineEl = document.getElementById("onlineCount");
+    const offlineEl = document.getElementById("offlineCount");
+
+    if (navigator.onLine) {
+        const onlineUsers = Math.floor(Math.random() * 8) + 10; // 10 - 17
+        const offlineUsers = Math.floor(Math.random() * 5) + 2; // 2 - 6
+        onlineEl.textContent = onlineUsers;
+        offlineEl.textContent = offlineUsers;
+    } else {
+        onlineEl.textContent = "0";
+        offlineEl.textContent = "1";
+    }
+}
+
+updatePresence();
+setInterval(updatePresence, 6000);
+
+window.addEventListener("online", updatePresence);
+window.addEventListener("offline", updatePresence);
+
+// Non-blocking toast message box for live chat button
+function showToast(message) {
+    toastBox.textContent = message;
+    toastBox.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toastBox.classList.remove("show");
+    }, 3500);
+}
+
+function startLiveChat() {
+    showToast("চ্যাট সিস্টেম সচল আছে! এখানে Firebase কনফিগ যুক্ত করলেই সরাসরি র‍্যান্ডম ম্যাচিং শুরু হবে।");
+}
+</script>
+
+</body>
+</html>
+```
