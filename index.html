@@ -13,6 +13,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:"Kohinoor Bangla","Hind Siliguri",system-ui,-apple-system,sans-serif;background:#f4f7ff;color:#14213d;overflow-x:hidden}
+body.chat-locked{overflow:hidden}
 section[id]{scroll-margin-top:25px}
 .gradient-text{background:linear-gradient(135deg,#2864d8 0%,#6a11cb 55%,#168553 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 .gradient-subtitle{background:linear-gradient(90deg,#14234b,#2864d8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -45,7 +46,7 @@ header{margin:15px;padding:13px 17px;background:rgba(255,255,255,.95);backdrop-f
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:440px;margin:14px auto;padding:15px 20px;border-radius:35px;background:linear-gradient(135deg,#14234b,#2864d8);color:#fff;text-decoration:none;font-size:16px;font-weight:700;box-shadow:0 10px 24px #2864d830;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer;border:none;width:100%;font-family:inherit}
 .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 28px #2864d840}
 .btn:disabled{opacity:.6;cursor:not-allowed}
-.secondary{background:#fff;color:#14234b;border:1.5px solid #d7e2fa;box-shadow:0 4px 12px #14234b08}
+.secondary{background:#fff;color:#14234b;border:1.5px solid #d7e2fa;box-shadow:0 4px 12px #14213d08}
 .danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;box-shadow:none}
 .section{margin:22px 17px;padding:30px 22px;background:#fff;border-radius:24px;text-align:center;box-shadow:0 8px 25px #14213d0a}
 .section h2{font-size:24px;margin-bottom:13px}
@@ -54,20 +55,55 @@ header{margin:15px;padding:13px 17px;background:rgba(255,255,255,.95);backdrop-f
 .institute-name{font-size:18px;color:#172b56}
 .chat-icon{width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,#e8f0ff,#f3e8ff);display:grid;place-items:center;font-size:32px;margin:0 auto 18px}
 .chat-live-badge{display:inline-flex;align-items:center;gap:8px;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;padding:8px 18px;border-radius:25px;font-size:13px;font-weight:700;margin:16px 0 10px}
-.chat-box{max-width:620px;margin:18px auto 0;border:1px solid #e2eaff;border-radius:20px;background:#f8faff;overflow:hidden;text-align:left;display:none}
-.chat-box.active{display:block}
-.chat-header{padding:12px 16px;background:#14234b;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
-.chat-actions{display:flex;gap:8px}
-.chat-mini-btn{padding:6px 12px;border-radius:12px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-.chat-messages{height:300px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;word-break:break-word}
-.msg.me{align-self:flex-end;background:#2864d8;color:#fff;border-bottom-right-radius:4px}
+
+/* Full-screen Chat Stage */
+.chat-screen{position:fixed;inset:0;height:100dvh;background:#f5f8ff;z-index:2000;display:none;flex-direction:column;animation:screenIn .24s ease}
+.chat-screen.active{display:flex}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.chat-top-bar{background:#fff;border-bottom:1px solid #e3ebfc;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 18px #14213d0a}
+.chat-top-left{display:flex;align-items:center;gap:10px;min-width:0}
+.back-btn{width:40px;height:40px;border-radius:50%;border:1px solid #dbe5fb;background:#f3f6ff;color:#14234b;font-size:20px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.peer-avatar{width:40px;height:40px;border-radius:50%;background:#e8f0ff;color:#1d4ed8;font-weight:700;display:grid;place-items:center;position:relative;flex-shrink:0}
+.peer-avatar::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#f59e0b;border:2px solid #fff}
+.peer-avatar.matched::after{background:#16a34a}
+.peer-meta{min-width:0}
+.peer-title{font-size:15px;font-weight:700;color:#14234b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer-sub{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+.chat-mini-btn{padding:7px 12px;border-radius:12px;border:1px solid #dbe5fb;background:#fff;color:#14234b;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chat-mini-btn.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+
+.chat-body{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.connecting-stage{flex:1;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top,#eef4ff 0%,#f8faff 70%)}
+.connecting-stage.active{display:flex}
+.connecting-card{width:100%;max-width:360px;background:#fff;border:1px solid #e6eefc;border-radius:26px;padding:34px 24px;text-align:center;box-shadow:0 18px 45px #14213d12;animation:cardPop .28s ease}
+@keyframes cardPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.radar-wrap{position:relative;width:82px;height:82px;margin:0 auto 20px;display:grid;place-items:center}
+.radar-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #2864d8;opacity:0;animation:radarPulse 2.1s infinite ease-out}
+.radar-ring:nth-child(2){animation-delay:1.05s}
+@keyframes radarPulse{0%{transform:scale(.65);opacity:.65}100%{transform:scale(1.55);opacity:0}}
+.radar-core{width:64px;height:64px;border-radius:50%;background:#e8f0ff;color:#1d4ed8;display:grid;place-items:center;font-size:24px;font-weight:700;position:relative;z-index:2}
+.connecting-title{font-size:20px;font-weight:700;color:#14234b;margin-bottom:6px}
+.connecting-sub{font-size:14px;color:#64748b;margin-bottom:24px}
+.connecting-actions{display:flex;justify-content:center;gap:10px}
+.stage-btn{padding:11px 22px;border-radius:14px;border:1px solid #dbe5fb;background:#f8faff;color:#14234b;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.stage-btn.primary{background:#14234b;color:#fff;border-color:#14234b}
+
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:none;flex-direction:column;gap:10px}
+.chat-messages.active{display:flex}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;word-break:break-word;animation:msgIn .18s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#14234b,#2864d8);color:#fff;border-bottom-right-radius:4px}
 .msg.stranger{align-self:flex-start;background:#fff;color:#14213d;border:1px solid #dce6fb;border-bottom-left-radius:4px}
-.msg.system{align-self:center;background:#eef2ff;color:#4338ca;font-size:12.5px;padding:6px 12px;border-radius:999px}
-.chat-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e4ecfc}
-.chat-form input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid #cbd5e1;font-size:14px;font-family:inherit;outline:none}
+.msg.system{align-self:center;background:#eef2ff;color:#4338ca;font-size:12.5px;padding:6px 14px;border-radius:999px}
+
+.chat-form{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid #e4ecfc}
+.chat-form input{flex:1;padding:12px 15px;border-radius:16px;border:1px solid #cbd5e1;font-size:14.5px;font-family:inherit;outline:none}
 .chat-form input:focus{border-color:#2864d8}
-.chat-form button{padding:0 18px;border-radius:14px;border:none;background:#14234b;color:#fff;font-weight:700;cursor:pointer;font-family:inherit}
+.chat-form button{padding:0 20px;border-radius:16px;border:none;background:linear-gradient(135deg,#14234b,#2864d8);color:#fff;font-weight:700;cursor:pointer;font-family:inherit}
+.chat-form button:disabled,.chat-form input:disabled{opacity:.55;cursor:not-allowed}
+
 .developer-section{margin:25px 17px;padding:36px 22px;border-radius:28px;text-align:center;color:#fff;background:linear-gradient(145deg,#101d40,#172f66,#10244d);box-shadow:0 15px 35px #14234b25}
 .developer-section h2{font-size:24px;color:#fff;margin-bottom:20px}
 .developer-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 20px;border:3px solid #fff;background:#1d356b}
@@ -76,7 +112,7 @@ header{margin:15px;padding:13px 17px;background:rgba(255,255,255,.95);backdrop-f
 .developer-divider{width:55px;height:3px;background:#69a2ff;border-radius:10px;margin:20px auto}
 .developer-info{color:#c5d2eb;font-size:14px;line-height:1.9;max-width:390px;margin:auto}
 .developer-info strong{color:#fff;font-size:15px;display:block;margin-bottom:4px}
-.toast-box{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#14234b;color:#fff;padding:14px 22px;border-radius:16px;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(20,35,75,.35);border:1px solid rgba(255,255,255,.15);max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:all .3s ease;z-index:999}
+.toast-box{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#14234b;color:#fff;padding:14px 22px;border-radius:16px;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(20,35,75,.35);border:1px solid rgba(255,255,255,.15);max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:all .3s ease;z-index:3000}
 .toast-box.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 footer{margin-top:50px;padding:36px 18px;background:#14234b;color:#fff;text-align:center;line-height:2}
 footer h2{font-size:22px;margin-bottom:8px}
@@ -106,7 +142,7 @@ footer p{color:#b8c5e0;font-size:12px;margin-top:8px}
 <h1>নতুন পরিচয়, <span class="gradient-text">পুরোনো ক্যাম্পাস</span><br>আর <span class="gradient-text">ননস্টপ আড্ডা!</span></h1>
 <p class="subtitle gradient-subtitle">FPI Strangers - নাম পরিচয় ছাড়া আড্ডা শুরু।</p>
 <p class="description">ক্যাম্পাসের পরিচিত গণ্ডির বাইরেও হোক নতুন যোগাযোগ! নাম-রোল ছাড়াই এক ক্লিকে যুক্ত হও ফেনী পলিটেকনিক ইনস্টিটিউটের যেকোনো অচেনা শিক্ষার্থীর সাথে। আড্ডা, ক্যাম্পাস গল্প কিংবা পড়াশোনার টপিক—সবকিছুই এখানে সম্পূর্ণ নিরাপদ ও অ্যানোনিমাস।</p>
-<a href="#chat" class="btn">💬 এখনই চ্যাট শুরু করো ↗</a>
+<button type="button" class="btn" id="heroStartBtn">💬 এখনই চ্যাট শুরু করো ↗</button>
 <a href="#developer" class="btn secondary">Developer Information</a>
 </section>
 
@@ -123,30 +159,58 @@ footer p{color:#b8c5e0;font-size:12px;margin-top:8px}
 <p>একই ক্যাম্পাসের নতুন মানুষের সঙ্গে পরিচিত হও এবং বন্ধুত্বপূর্ণ কথোপকথনে অংশ নাও।</p>
 <div class="chat-live-badge"><span class="dot-online"></span>Supabase Realtime সচল আছে</div>
 <button type="button" class="btn" id="findMatchBtn">🚀 র‍্যান্ডম স্ট্রেঞ্জারের সাথে যুক্ত হও</button>
+<p style="margin-top:12px;font-size:12.5px;">নিরাপদ যোগাযোগ বজায় রাখো। ব্যক্তিগত তথ্য, পাসওয়ার্ড বা গোপন তথ্য শেয়ার কোরো না।</p>
+</section>
 
-<div class="chat-box" id="chatBox">
-  <div class="chat-header">
-    <span id="chatStatus">অপেক্ষা করা হচ্ছে...</span>
-    <div class="chat-actions">
-      <button type="button" class="chat-mini-btn" id="nextBtn" style="background:#e0e7ff;color:#14234b;">Next</button>
+<!-- Full-Screen Chat & Connecting Stage -->
+<div class="chat-screen" id="chatScreen" role="dialog" aria-modal="true" aria-label="Stranger Chat Screen">
+  <div class="chat-top-bar">
+    <div class="chat-top-left">
+      <button type="button" class="back-btn" id="backBtn" aria-label="Back">‹</button>
+      <div class="peer-avatar" id="peerAvatar">?</div>
+      <div class="peer-meta">
+        <div class="peer-title" id="chatStatus">Connecting...</div>
+        <div class="peer-sub" id="chatSubStatus">Looking for an online stranger</div>
+      </div>
+    </div>
+    <div class="chat-top-right">
+      <span class="live-pill"><span class="dot-online"></span><span id="screenOnlineCount">1</span></span>
+      <button type="button" class="chat-mini-btn" id="nextBtn">Next</button>
       <button type="button" class="chat-mini-btn danger" id="leaveBtn">Leave</button>
     </div>
   </div>
-  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-body">
+    <div class="connecting-stage active" id="connectingStage">
+      <div class="connecting-card">
+        <div class="radar-wrap">
+          <span class="radar-ring"></span>
+          <span class="radar-ring"></span>
+          <div class="radar-core">((o))</div>
+        </div>
+        <div class="connecting-title" id="connectingTitle">Connecting with a stranger...</div>
+        <div class="connecting-sub" id="connectingSub">1 person online right now</div>
+        <div class="connecting-actions">
+          <button type="button" class="stage-btn" id="cancelMatchBtn">Cancel</button>
+          <button type="button" class="stage-btn primary" id="retryMatchBtn" style="display:none;">Try Again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+  </div>
+
   <form class="chat-form" id="chatForm">
     <input type="text" id="msgInput" placeholder="একটি বার্তা লিখুন..." maxlength="500" autocomplete="off" disabled>
     <button type="submit" id="sendBtn" disabled>পাঠান</button>
   </form>
 </div>
 
-<p style="margin-top:12px;font-size:12.5px;">নিরাপদ যোগাযোগ বজায় রাখো। ব্যক্তিগত তথ্য, পাসওয়ার্ড বা গোপন তথ্য শেয়ার কোরো না।</p>
-</section>
-
 <section class="developer-section" id="developer">
 <h2>Developer Information</h2>
 <img src="./developer.jpg" alt="Al Samir Tamim" class="developer-photo" onerror="this.onerror=null; this.src='https://placehold.co/300x300/172f66/8db8ff?text=Al+Samir';">
 <div class="developer-name">Al Samir Tamim</div><p class="developer-role">WEB DEVELOPER</p><div class="developer-divider"></div>
-<div class="developer-info"><strong>Education</strong><p>Student at Feni Government Polytechnic Institute.</p><br><strong>About Me</strong><p>I am Al Samir Tamim, a student and passionate Web Developer. I enjoy learning new technologies, exploring creative ideas, and building modern websites. I believe in continuous learning, creativity, and turning ideas into reality.</p></div>
+<div class="developer-info"><strong>Education</strong><p>Student at Feni Government Polytechnic Institute.</p><br><strong>About Me</strong><p>Assalamualaikum, I'm Al Samir Tamim, a Power Technology student at Feni Government Polytechnic Institute. I'm passionate about Web Design, Technology, and Digital Creativity. Always learning, creating, and exploring new possibilities.</p></div>
 </section>
 
 <footer><h2>FPI Strangers</h2><p>ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা আড্ডা</p><div style="margin:18px 0;"><a href="#home">Home</a><a href="#institute">Institute</a><a href="#chat">Stranger Chat</a><a href="#developer">Developer</a></div><p>Independent student-focused platform.</p><p>Not affiliated with or endorsed by the institute.</p><div class="copyright"><p>© 2026 FPI Strangers. All Rights Reserved.</p></div></footer>
@@ -185,15 +249,26 @@ function showToast(message) {
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// এখানে আপনার Supabase Project URL এবং Anon Public Key বসান
-const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_ANON_PUBLIC_KEY";
+const SUPABASE_URL = "https://gwanitjxrprlubiepxsd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_PZ0yRVzdJ7je7DCIj3id-A_Yu0T_Osg";
 
 const onlineCountEl = document.getElementById("onlineCount");
 const waitingCountEl = document.getElementById("waitingCount");
+const screenOnlineCountEl = document.getElementById("screenOnlineCount");
+const heroStartBtn = document.getElementById("heroStartBtn");
 const findMatchBtn = document.getElementById("findMatchBtn");
-const chatBox = document.getElementById("chatBox");
+
+const chatScreen = document.getElementById("chatScreen");
+const backBtn = document.getElementById("backBtn");
+const peerAvatar = document.getElementById("peerAvatar");
 const chatStatus = document.getElementById("chatStatus");
+const chatSubStatus = document.getElementById("chatSubStatus");
+const connectingStage = document.getElementById("connectingStage");
+const connectingTitle = document.getElementById("connectingTitle");
+const connectingSub = document.getElementById("connectingSub");
+const cancelMatchBtn = document.getElementById("cancelMatchBtn");
+const retryMatchBtn = document.getElementById("retryMatchBtn");
+
 const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
 const msgInput = document.getElementById("msgInput");
@@ -201,16 +276,41 @@ const sendBtn = document.getElementById("sendBtn");
 const nextBtn = document.getElementById("nextBtn");
 const leaveBtn = document.getElementById("leaveBtn");
 
-if (SUPABASE_URL.includes("YOUR_PROJECT_ID")) {
-  showToast("কোডে আপনার SUPABASE_URL ও SUPABASE_ANON_KEY বসান।");
-}
-
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const myId = crypto.randomUUID ? crypto.randomUUID() : `u_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
 let currentRoomId = null;
 let roomChannel = null;
 let isSearching = false;
+let latestOnlineCount = 1;
+
+function openChatScreen() {
+  chatScreen.classList.add("active");
+  document.body.classList.add("chat-locked");
+}
+
+function closeChatScreen() {
+  chatScreen.classList.remove("active");
+  document.body.classList.remove("chat-locked");
+}
+
+function showConnectingCard(title, sub, showRetry = false) {
+  peerAvatar.classList.remove("matched");
+  peerAvatar.textContent = "?";
+  connectingTitle.textContent = title;
+  connectingSub.textContent = sub;
+  cancelMatchBtn.style.display = showRetry ? "none" : "inline-flex";
+  retryMatchBtn.style.display = showRetry ? "inline-flex" : "none";
+  connectingStage.classList.add("active");
+  chatMessages.classList.remove("active");
+}
+
+function showConversationStage() {
+  peerAvatar.classList.add("matched");
+  peerAvatar.textContent = "FPI";
+  connectingStage.classList.remove("active");
+  chatMessages.classList.add("active");
+}
 
 function addSystemMessage(text) {
   const div = document.createElement("div");
@@ -233,7 +333,6 @@ function setComposerEnabled(enabled) {
   sendBtn.disabled = !enabled;
 }
 
-// লবি চ্যানেল: অনলাইন কাউন্টার ও র‍্যান্ডম ম্যাচিং
 const lobbyChannel = supabase.channel("fpi-lobby", {
   config: {
     presence: { key: myId },
@@ -241,11 +340,21 @@ const lobbyChannel = supabase.channel("fpi-lobby", {
   }
 });
 
-async function updateLobbyCounts() {
+function updateLobbyCounts() {
   const state = lobbyChannel.presenceState();
   const users = Object.values(state).map((arr) => arr[0]).filter(Boolean);
+  const count = Math.max(users.length, 1);
+  latestOnlineCount = count;
+
   onlineCountEl.textContent = String(users.length);
   waitingCountEl.textContent = String(users.filter((u) => u.waiting).length);
+  screenOnlineCountEl.textContent = String(count);
+
+  if (isSearching) {
+    connectingSub.textContent = count === 1
+      ? "1 person online right now"
+      : `${count} people online right now`;
+  }
 }
 
 async function trackStatus(waiting) {
@@ -272,9 +381,9 @@ async function leaveRoom(silent = false) {
   await trackStatus(false);
 
   if (!silent) {
-    chatStatus.textContent = "চ্যাট বন্ধ হয়েছে";
-    addSystemMessage("আপনি চ্যাট থেকে বেরিয়ে এসেছেন।");
-    findMatchBtn.disabled = false;
+    chatStatus.textContent = "Disconnected";
+    chatSubStatus.textContent = "Tap Next to find another stranger";
+    showConnectingCard("Chat ended", "Tap Try Again to connect with someone new.", true);
   }
 }
 
@@ -286,11 +395,11 @@ async function joinRoom(roomId) {
   currentRoomId = roomId;
   await trackStatus(false);
 
-  chatBox.classList.add("active");
   chatMessages.innerHTML = "";
-  chatStatus.textContent = "স্ট্রেঞ্জারের সাথে যুক্ত হয়েছেন";
+  chatStatus.textContent = "FPI Stranger";
+  chatSubStatus.textContent = "Connected anonymously";
+  showConversationStage();
   setComposerEnabled(true);
-  findMatchBtn.disabled = false;
   addSystemMessage("একজন অচেনা শিক্ষার্থীর সাথে যুক্ত হয়েছেন। ভদ্রতা বজায় রাখুন।");
 
   roomChannel = supabase.channel(`room:${roomId}`, {
@@ -304,21 +413,27 @@ async function joinRoom(roomId) {
     })
     .on("broadcast", { event: "leave" }, () => {
       setComposerEnabled(false);
-      chatStatus.textContent = "স্ট্রেঞ্জার চ্যাট ছেড়েছে";
+      chatStatus.textContent = "Stranger left";
+      chatSubStatus.textContent = "Press Next to start a new chat";
       addSystemMessage("অন্য সদস্য চ্যাট থেকে বেরিয়ে গেছেন। 'Next' চাপুন।");
     })
     .subscribe();
 }
 
 async function startMatchmaking() {
+  openChatScreen();
   await leaveRoom(true);
+
   isSearching = true;
-  findMatchBtn.disabled = true;
-  chatBox.classList.add("active");
-  chatMessages.innerHTML = "";
-  chatStatus.textContent = "স্ট্রেঞ্জার খোঁজা হচ্ছে...";
-  setComposerEnabled(false);
-  addSystemMessage("ক্যাম্পাসের কারও সাথে ম্যাচ করার চেষ্টা চলছে...");
+  chatStatus.textContent = "Connecting...";
+  chatSubStatus.textContent = "Looking for an online stranger";
+  showConnectingCard(
+    "Connecting with a stranger...",
+    latestOnlineCount === 1
+      ? "1 person online right now"
+      : `${latestOnlineCount} people online right now`,
+    false
+  );
 
   const state = lobbyChannel.presenceState();
   const waiters = Object.values(state)
@@ -355,9 +470,24 @@ lobbyChannel
     }
   });
 
+heroStartBtn.addEventListener("click", startMatchmaking);
 findMatchBtn.addEventListener("click", startMatchmaking);
+retryMatchBtn.addEventListener("click", startMatchmaking);
 nextBtn.addEventListener("click", startMatchmaking);
-leaveBtn.addEventListener("click", () => leaveRoom(false));
+
+cancelMatchBtn.addEventListener("click", async () => {
+  await leaveRoom(true);
+  closeChatScreen();
+});
+
+leaveBtn.addEventListener("click", async () => {
+  await leaveRoom(false);
+});
+
+backBtn.addEventListener("click", async () => {
+  await leaveRoom(true);
+  closeChatScreen();
+});
 
 chatForm.addEventListener("submit", async (e) => {
   e.preventDefault();
