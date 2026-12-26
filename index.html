@@ -476,7 +476,7 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
   <div class="dept-card">
     <span class="card-tag">DEPARTMENT SELECT</span>
     <h3 id="deptModalTitle">আপনি কোন ডিপার্টমেন্টের শিক্ষার্থী?</h3>
-    <p>আপনার ডিপার্টমেন্ট বেছে নিন—চ্যাটে যুক্ত হলে টপ বারে দেখাবে <strong>FPI [Dept] Stranger</strong>।</p>
+    <p>আপনার ডিপার্টমেন্ট বেছে নিন—চ্যাটে ম্যাচ হলে অপর পাশের ডিপার্টমেন্ট এখানে দেখাবে।</p>
     <div class="dept-grid" id="deptGrid">
       <button type="button" class="dept-btn" data-dept="CST">CST</button>
       <button type="button" class="dept-btn" data-dept="PT">PT</button>
@@ -497,7 +497,7 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
   <div class="chat-top-bar">
     <div class="chat-top-left">
       <button type="button" class="back-btn" id="backBtn" aria-label="Back">‹</button>
-      <div class="peer-avatar" id="peerAvatar">FPI</div>
+      <div class="peer-avatar" id="peerAvatar">?</div>
       <div class="peer-meta">
         <div class="peer-title" id="chatStatus">FPI Stranger</div>
         <div class="peer-sub" id="chatSubStatus">Looking for an online stranger</div>
@@ -654,9 +654,9 @@ const leaveBtn = document.getElementById("leaveBtn");
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const myId = crypto.randomUUID ? crypto.randomUUID() : `u_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
-let selectedDept = localStorage.getItem("fpi-dept") || "";
-if (!VALID_DEPTS.includes(selectedDept)) selectedDept = "";
-let pendingDept = selectedDept;
+// Refresh করলে প্রতিবার নতুন করে Department সিলেক্ট করতে হবে
+let selectedDept = "";
+let pendingDept = "";
 
 let currentRoomId = null;
 let peerDept = "";
@@ -669,7 +669,7 @@ let replyTarget = null;
 let unreadStrangerMsgIds = new Set();
 const messageMap = new Map();
 
-function formatDeptLabel(dept) {
+function formatPeerLabel(dept) {
   return VALID_DEPTS.includes(dept) ? `FPI ${dept} Stranger` : "FPI Stranger";
 }
 function syncDeptUI() {
@@ -721,18 +721,17 @@ function runSwitchAnimation(cb) {
 function showConnectingCard(title, sub, showRetry = false) {
   setPeerTyping(false); clearReplyTarget();
   peerAvatar.classList.remove("matched");
-  peerAvatar.textContent = selectedDept || "FPI";
-  chatStatus.textContent = formatDeptLabel(selectedDept);
+  peerAvatar.textContent = VALID_DEPTS.includes(peerDept) ? peerDept : "?";
+  chatStatus.textContent = formatPeerLabel(peerDept);
   connectingTitle.textContent = title; connectingSub.textContent = sub;
   cancelMatchBtn.style.display = showRetry ? "none" : "inline-flex";
   retryMatchBtn.style.display = showRetry ? "inline-flex" : "none";
   connectingStage.classList.add("active"); chatMessages.classList.remove("active");
 }
 function showConversationStage() {
-  const shownDept = peerDept || selectedDept;
   peerAvatar.classList.add("matched");
-  peerAvatar.textContent = shownDept || "FPI";
-  chatStatus.textContent = formatDeptLabel(shownDept);
+  peerAvatar.textContent = VALID_DEPTS.includes(peerDept) ? peerDept : "FPI";
+  chatStatus.textContent = formatPeerLabel(peerDept);
   connectingStage.classList.remove("active"); chatMessages.classList.add("active");
 }
 function scrollToBottom() { chatMessages.scrollTop = chatMessages.scrollHeight; }
@@ -870,7 +869,7 @@ function updateLobbyCounts() {
   if (isSearching) connectingSub.textContent = count === 1 ? "1 person online right now" : `${count} people online right now`;
 }
 async function trackStatus(waiting) {
-  await lobbyChannel.track({ id: myId, dept: selectedDept || "FPI", waiting, joinedAt: Date.now() });
+  await lobbyChannel.track({ id: myId, dept: selectedDept || "", waiting, joinedAt: Date.now() });
 }
 function stopTypingEmit() {
   clearTimeout(typingTimeout);
@@ -893,21 +892,23 @@ async function leaveRoom(silent = false) {
 async function joinRoom(roomId, incomingPeerDept = "") {
   if (currentRoomId === roomId) return;
   if (roomChannel) await supabase.removeChannel(roomChannel);
-  isSearching = false; currentRoomId = roomId; peerDept = incomingPeerDept || selectedDept;
+  isSearching = false;
+  currentRoomId = roomId;
+  peerDept = VALID_DEPTS.includes(incomingPeerDept) ? incomingPeerDept : "";
   messageMap.clear(); unreadStrangerMsgIds.clear();
   await trackStatus(false);
   runSwitchAnimation(() => {
     chatMessages.innerHTML = "";
-    chatStatus.textContent = formatDeptLabel(peerDept);
+    chatStatus.textContent = formatPeerLabel(peerDept);
     chatSubStatus.textContent = "Connected anonymously";
     showConversationStage(); setComposerEnabled(true);
-    addSystemMessage(`${formatDeptLabel(peerDept)} এর সাথে যুক্ত হয়েছেন। ভদ্রতা বজায় রাখুন।`);
+    addSystemMessage(`${formatPeerLabel(peerDept)} এর সাথে যুক্ত হয়েছেন। ভদ্রতা বজায় রাখুন।`);
   });
   roomChannel = supabase.channel(`room:${roomId}`, { config: { broadcast: { self: false } } })
     .on("broadcast", { event: "hello" }, ({ payload }) => {
-      if (payload?.from !== myId && payload?.dept) {
+      if (payload?.from !== myId && VALID_DEPTS.includes(payload?.dept)) {
         peerDept = payload.dept;
-        chatStatus.textContent = formatDeptLabel(peerDept);
+        chatStatus.textContent = formatPeerLabel(peerDept);
         peerAvatar.textContent = peerDept;
       }
     })
@@ -941,9 +942,12 @@ async function startMatchmaking() {
     openDeptModal(false);
     return;
   }
-  openChatScreen(); await leaveRoom(true); isSearching = true;
+  openChatScreen();
+  await leaveRoom(true);
+  peerDept = "";
+  isSearching = true;
   runSwitchAnimation(() => {
-    chatStatus.textContent = formatDeptLabel(selectedDept);
+    chatStatus.textContent = "FPI Stranger";
     chatSubStatus.textContent = "Looking for an online stranger";
     showConnectingCard("Connecting with a stranger...", latestOnlineCount === 1 ? "1 person online right now" : `${latestOnlineCount} people online right now`, false);
   });
@@ -952,7 +956,7 @@ async function startMatchmaking() {
     const peer = waiters[Math.floor(Math.random() * waiters.length)];
     const roomId = [myId, peer.id].sort().join("_");
     await lobbyChannel.send({ type: "broadcast", event: "matched", payload: { from: myId, fromDept: selectedDept, to: peer.id, roomId } });
-    await joinRoom(roomId, peer.dept || selectedDept);
+    await joinRoom(roomId, peer.dept || "");
     return;
   }
   await trackStatus(true);
@@ -961,7 +965,7 @@ lobbyChannel
   .on("presence", { event: "sync" }, updateLobbyCounts)
   .on("broadcast", { event: "matched" }, async ({ payload }) => {
     if (payload?.to === myId && isSearching && payload.roomId) {
-      await joinRoom(payload.roomId, payload.fromDept || selectedDept);
+      await joinRoom(payload.roomId, payload.fromDept || "");
     }
   })
   .subscribe(async (status) => { if (status === "SUBSCRIBED") await trackStatus(false); });
@@ -969,7 +973,6 @@ lobbyChannel
 deptConfirmBtn.addEventListener("click", async () => {
   if (!pendingDept) return;
   selectedDept = pendingDept;
-  localStorage.setItem("fpi-dept", selectedDept);
   syncDeptUI();
   closeDeptModal();
   await trackStatus(false);
